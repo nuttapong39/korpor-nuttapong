@@ -38,7 +38,7 @@ header.band{padding-bottom:8px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
 .meta div{display:flex;gap:8px;align-items:center;color:var(--mute)}
 .meta b{color:var(--ink);font-weight:600}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg0) 72%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg0) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
 nav .in{display:flex;gap:2px;overflow-x:auto}
 nav a{flex:none;display:flex;gap:8px;align-items:center;color:var(--mute);text-decoration:none;font-weight:500;padding:10px 12px;min-height:44px;border-radius:10px}
 nav a:hover{color:var(--blue);background:var(--bluep)}
@@ -74,7 +74,7 @@ nav .ic{width:18px;height:18px}
 .cr1 b{font-weight:600}
 .cr2{font-size:13px;color:var(--mute)}
 .track{position:relative;height:8px;border-radius:4px;background:var(--bluep);margin:7px 0}
-.fill{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--bluel)}
+.fill{position:absolute;top:0;bottom:0;left:0;border-radius:4px;background:var(--bluel)}
 .fill.ok{background:var(--blue)}.fill.no{background:var(--red)}
 .tick{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--ink)}
 b.ok{color:var(--blue)}b.no{color:var(--red)}
@@ -90,7 +90,7 @@ b.ok{color:var(--blue)}b.no{color:var(--red)}
 .wl b{color:var(--ink);font-size:13px;font-weight:600;display:block}
 .cell{position:relative;display:grid;place-items:center;background:none;border:0;padding:0;height:40px;cursor:pointer;border-radius:10px}
 .cell:hover{background:var(--bluep)}
-.cell i{width:min(30px,100%);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--bluel);display:grid;place-items:center;font:500 12px/1 "IBM Plex Sans Thai",sans-serif;font-style:normal;color:var(--ink);background:var(--card)}
+.cell i{width:30px;height:30px;max-width:100%;border-radius:50%;border:1.5px solid var(--bluel);display:grid;place-items:center;font:500 12px/1 "IBM Plex Sans Thai",sans-serif;font-style:normal;color:var(--ink);background:var(--card)}
 .cell.l1 i{background:color-mix(in srgb,var(--blue) 22%,var(--card))}
 .cell.l2 i{background:color-mix(in srgb,var(--blue) 55%,var(--card));color:#fff;border-color:var(--blue)}
 .cell.l3 i{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -161,7 +161,7 @@ input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
 .tot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
 .charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 16px}
 .fig{position:relative;min-height:180px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig>svg{position:absolute;top:0;left:0;width:100%;height:100%}
 svg text{font:12px "IBM Plex Sans Thai",sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px}
 .gl{stroke:var(--line)}.th{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 4}
 .ax{fill:var(--mute)}.thl{fill:var(--ink);font-weight:600}
@@ -182,7 +182,7 @@ footer{font-size:13px;color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg0);padding:10px 16px;border-radius:12px;display:none;gap:14px;align-items:center;z-index:9;max-width:calc(100% - 32px);font-size:15px}
 #toast.on{display:flex}
 #toast button{background:none;border:0;color:var(--bg0);font-weight:700;text-decoration:underline;cursor:pointer;min-height:36px}
-.floaty{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.floaty{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
 .floaty svg{position:absolute;fill:var(--blue);transform:rotate(var(--r));animation:drift 24s ease-in-out infinite;will-change:transform}
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(var(--r))}50%{transform:translate(var(--dx),-22px) rotate(calc(var(--r) + 10deg))}}
 header,main,footer{position:relative;z-index:1}
@@ -191,7 +191,8 @@ header,main,footer{position:relative;z-index:1}
 @media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"cd" "cal" "day" "cr"}.topics{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.row{grid-template-columns:3.9em repeat(7,minmax(0,1fr))}.wl b{font-size:12px}.cell i{font-size:11px}.stats{grid-template-columns:minmax(0,1fr)}.stat{padding:8px 12px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute)}.fr{grid-template-columns:auto minmax(0,1fr) 5.5em}.trow{gap:0 6px}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>window.addEventListener("error",function(e){var b=document.getElementById("errbar");if(!b){b=document.createElement("div");b.id="errbar";b.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99;background:#e11d48;color:#fff;padding:8px 14px;font:14px sans-serif";(document.body||document.documentElement).appendChild(b)}b.textContent="เกิดข้อผิดพลาดในเบราว์เซอร์นี้: "+(e.message||"unknown")+" (บรรทัด "+(e.lineno||"?")+")"});</script>
+<script>if(window.MutationObserver)new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;var h=c.closest('table').rows[0].cells[i];c.dataset.l=h?h.textContent:''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -576,14 +577,13 @@ function drawCharts(){
     s.innerHTML=g;
   });
 }
-const chartRO=new ResizeObserver(drawCharts);
-document.querySelectorAll('.mc svg').forEach(s=>chartRO.observe(s));
+if(window.ResizeObserver){const chartRO=new ResizeObserver(()=>drawCharts());document.querySelectorAll('.mc svg').forEach(s=>chartRO.observe(s))}else window.addEventListener('resize',()=>drawCharts());
 
 function renderAll(){
   const ae=document.activeElement,f=ae&&ae.dataset?ae.dataset.fid:null;
   const dm=dayMap(),dd=doneDates();
-  renderHero(dm,dd);renderPlan(dm);renderTopics();renderMockHist();liveMock();
-  if(f){const el=document.querySelector('[data-fid="'+f+'"]');if(el)el.focus({preventScroll:true})}
+  [()=>renderHero(dm,dd),()=>renderPlan(dm),renderTopics,renderMockHist,liveMock].forEach(f=>{try{f()}catch(err){console.error(err);setTimeout(()=>{throw err})}});
+  if(f){const el=document.querySelector('[data-fid="'+f+'"]');if(el)try{el.focus({preventScroll:true})}catch(e){}}
 }
 
 let flashT=null;
