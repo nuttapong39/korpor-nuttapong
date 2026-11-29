@@ -177,6 +177,8 @@ td .x{background:none;border:0;color:var(--mute);cursor:pointer;min-height:36px;
 .io p{margin:0 0 8px}
 textarea{min-height:100px;resize:vertical;font-size:14px}
 footer{font-size:13px;color:var(--mute)}
+@keyframes mv{0%,100%{background:transparent}30%{background:var(--bluel)}}
+.it.moved{animation:mv 1.6s ease-in-out 3}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg0);padding:10px 16px;border-radius:12px;display:none;gap:14px;align-items:center;z-index:9;max-width:calc(100% - 32px);font-size:15px}
 #toast.on{display:flex}
 #toast button{background:none;border:0;color:var(--bg0);font-weight:700;text-decoration:underline;cursor:pointer;min-height:36px}
@@ -403,7 +405,7 @@ function norm(d){
   if(d.sched&&typeof d.sched==='object')for(const k in d.sched)if(k in SIDX&&isK(d.sched[k]))s.sched[k]=d.sched[k];
   if(d.done&&typeof d.done==='object')for(const k in d.done)if(k in SIDX&&isK(d.done[k]))s.done[k]=d.done[k];
   if(d.tasks&&typeof d.tasks==='object')SESS.forEach(x=>{if(d.tasks[x.tid]&&!s.done[x.id])s.done[x.id]=key(today0())});
-  s.updatedAt=Number(d.updatedAt)||0;return s;
+  s.lastGen=Number(d.lastGen)||0;s.updatedAt=Number(d.updatedAt)||0;return s;
 }
 const LS='kp2570-plan';
 let state=blank();
@@ -413,6 +415,10 @@ let selDay=key(today0());
 const isOff=d=>state.off.includes(d.getDay())||!!state.busy[key(d)];
 const isWE=d=>d.getDay()===0||d.getDay()===6;
 function generate(){
+  const before=Object.assign({},state.sched),r=_gen(),moved=SESS.filter(x=>!state.done[x.id]&&before[x.id]!==state.sched[x.id]).map(x=>x.id);
+  state.lastGen=Date.now();return moved;
+}
+function _gen(){
   const t=today0(),days=[];
   for(let d=t;d<EXAM;d=addD(d,1))if(!isOff(d))days.push({k:key(d),cap:isWE(d)?2:1,we:isWE(d)});
   const sched={};
@@ -445,7 +451,8 @@ const critHTML=x=>CRIT.map(c=>{const nd=need(c),s=x?c.get(x):null,ok=s!=null&&s>
 const curWeek=()=>Math.min(WN,Math.max(1,Math.floor(diff(today0(),START)/7)+1));
 const habN=k=>{const a=state.days[k];return a?a.reduce((s,v)=>s+v,0):0};
 function doneDates(){const s=new Set();for(const id in state.done)s.add(state.done[id]);return s}
-const sessHTML=(s,fid)=>`<button class="it" data-act="sess" data-id="${s.id}" data-fid="${fid}" aria-pressed="${state.done[s.id]?'true':'false'}"><span class="box">${ic('check')}</span><span class="chip">${ic(s.mock?'clock':SICON[s.k])}</span><span class="tx">${s.text}${s.n>1?`<small>ช่วงที่ ${s.p}/${s.n}</small>`:s.mock?'<small>ข้อสอบจำลอง 3 ชั่วโมง</small>':''}</span></button>`;
+let movedSet=new Set();
+const sessHTML=(s,fid)=>`<button class="it${movedSet.has(s.id)?' moved':''}" data-act="sess" data-id="${s.id}" data-fid="${fid}" aria-pressed="${state.done[s.id]?'true':'false'}"><span class="box">${ic('check')}</span><span class="chip">${ic(s.mock?'clock':SICON[s.k])}</span><span class="tx">${s.text}${s.n>1?`<small>ช่วงที่ ${s.p}/${s.n}</small>`:s.mock?'<small>ข้อสอบจำลอง 3 ชั่วโมง</small>':''}</span></button>`;
 
 function renderHero(dm,dd){
   const t=today0(),tk=key(t),n=diff(EXAM,t),cw=curWeek();
@@ -523,7 +530,7 @@ function renderPlan(dm){
   if(over)w+=`<div class="warn red">${ic('clock')}<span>มีงานค้างจากวันก่อน ${over} ช่วง กดจัดตารางใหม่เพื่อเลื่อนไปวันว่าง</span></div>`;
   if(unsch)w+=`<div class="warn red">${ic('case')}<span>ไม่มีวันว่างพอ ${unsch} ช่วงยังไม่ได้ลงตาราง</span></div>`;
   else if(cap&&load>cap)w+=`<div class="warn">${ic('flame')}<span>ตารางแน่นกว่าปกติ บางวันจะมีงานมากกว่า 1 ช่วง ลองลดวันไม่ว่างลง</span></div>`;
-  $('#warn').innerHTML=w;
+  $('#warn').innerHTML=w+(state.lastGen?`<div class="note" style="padding:8px 0 0">จัดตารางล่าสุด ${new Date(state.lastGen).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`:'');
 }
 
 function subjHTML(s){
@@ -579,8 +586,10 @@ function renderAll(){
   if(f){const el=document.querySelector('[data-fid="'+f+'"]');if(el)el.focus({preventScroll:true})}
 }
 
+let flashT=null;
+function flashMoved(){clearTimeout(flashT);flashT=setTimeout(()=>{movedSet=new Set();document.querySelectorAll('.it.moved').forEach(e=>e.classList.remove('moved'))},6000)}
 let toastT=null,undoFn=null;
-function toast(m,u){$('#toast-m').textContent=m;undoFn=u||null;$('#toast-u').style.display=u?'':'none';$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),u?6000:2600)}
+function toast(m,u){$('#toast-m').textContent=m;undoFn=u||null;$('#toast-u').style.display=u?'':'none';$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),u?6000:4500)}
 $('#toast-u').addEventListener('click',()=>{if(undoFn){undoFn();undoFn=null}$('#toast').classList.remove('on')});
 
 let ref=null,writing=false,again=false,tmr=null;
@@ -607,9 +616,9 @@ document.addEventListener('click',e=>{
   else if(a==='day'){selDay=b.dataset.k;renderAll();const el=document.querySelector('[data-fid="d-'+selDay+'"]');if(el)el.focus({preventScroll:true})}
   else if(a==='sess'){const id=b.dataset.id;if(state.done[id])delete state.done[id];else{state.done[id]=state.sched[id]&&state.sched[id]<=key(today0())?state.sched[id]:key(today0());state.sched[id]=state.done[id]}save()}
   else if(a==='topic'){const id=b.dataset.id,i=+b.dataset.i,t=(state.topics[id]||[0,0,0]).slice();t[i]=t[i]?0:1;state.topics[id]=t;save()}
-  else if(a==='busy'){const u=snapUndo();if(state.busy[selDay])delete state.busy[selDay];else state.busy[selDay]=1;generate();save();toast(state.busy[selDay]?'ตั้งเป็นวันไม่ว่าง และจัดตารางใหม่แล้ว':'ยกเลิกวันไม่ว่าง และจัดตารางใหม่แล้ว',u)}
-  else if(a==='off'){const u=snapUndo(),i=+b.dataset.i;state.off=state.off.includes(i)?state.off.filter(x=>x!==i):[...state.off,i].sort();generate();save();toast('จัดตารางใหม่ตามวันว่างแล้ว',u)}
-  else if(a==='regen'){const u=snapUndo();generate();save();toast('จัดตารางใหม่ตั้งแต่วันนี้แล้ว',u)}
+  else if(a==='busy'){const u=snapUndo();if(state.busy[selDay])delete state.busy[selDay];else state.busy[selDay]=1;const mv=generate();movedSet=new Set(mv);save();flashMoved();toast((state.busy[selDay]?'ตั้งเป็นวันไม่ว่างแล้ว':'ยกเลิกวันไม่ว่างแล้ว')+` · ย้ายงาน ${mv.length} ช่วง`,u)}
+  else if(a==='off'){const u=snapUndo(),i=+b.dataset.i;state.off=state.off.includes(i)?state.off.filter(x=>x!==i):[...state.off,i].sort();const mv=generate();movedSet=new Set(mv);save();flashMoved();toast(`จัดตารางใหม่ตามวันว่างแล้ว · ย้ายงาน ${mv.length} ช่วง`,u)}
+  else if(a==='regen'){const u=snapUndo();const mv=generate();movedSet=new Set(mv);save();flashMoved();toast(mv.length?`จัดตารางใหม่แล้ว ย้ายงาน ${mv.length} ช่วง (ไฮไลต์สีฟ้า)`:'ตารางเป็นปัจจุบันอยู่แล้ว ไม่มีงานค้างหรือวันไม่ว่างใหม่ จึงไม่ต้องย้ายงาน',mv.length?u:null)}
   else if(a==='delmock'){const u=snapUndo();state.mocks=state.mocks.filter(m=>m.id!==b.dataset.id);save();toast('ลบผลสอบแล้ว',u)}
   else if(a==='copy'){const txt=JSON.stringify(state);const fb=()=>{$('#io-t').value=txt;$('#io-t').focus();$('#io-t').select();toast('คัดลอกจากกล่องข้อความได้เลย')};
     try{navigator.clipboard.writeText(txt).then(()=>toast('คัดลอกข้อมูลสำรองแล้ว'),fb)}catch(err){fb()}}
