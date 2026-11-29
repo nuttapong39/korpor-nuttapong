@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตารางอ่านสอบ ก.พ. 2570</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday study planner, minimal and calm
+   IDEA a clean study calendar on white paper that fades into blue toward exam day
+   PICTURE the 17-week day grid: each day a dot, filled as work gets done, busy days greyed out
+   COLOUR white to soft blue ground, one blue for marks, slate ink, grey for busy days
+   TYPE IBM Plex Sans Thai throughout, weights for hierarchy; solid single-colour icons
+   LAYOUT laptop: countdown, selected day and criteria left, calendar right; phone: stacked, calendar after countdown */
+:root{color-scheme:light;--bg0:#ffffff;--bg1:#dfeaff;--ink:#0f172a;--mute:#64748b;--line:#dde6f5;--card:#ffffff;--blue:#2563eb;--blued:#1d4ed8;--bluel:#dbe7ff;--bluep:#f1f6ff;--busy:#e8ecf2;--red:#e11d48}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;background:var(--bg1)}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg0) 0,var(--bg0) 280px,var(--bg1) 100%);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,30px)}
+h3{font-size:17px;font-weight:600}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mute{color:var(--mute)}
+.ic{width:20px;height:20px;fill:currentColor;flex:none}
+.chip{flex:none;width:34px;height:34px;border-radius:10px;background:var(--bluep);color:var(--blue);display:grid;place-items:center}
+.chip .ic{width:18px;height:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+header.band{padding-bottom:8px}
+.top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center}
+.brand .chip{width:48px;height:48px;border-radius:14px;background:var(--blue);color:#fff}
+.brand .chip .ic{width:26px;height:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
+.meta div{display:flex;gap:8px;align-items:center;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg0) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .in{display:flex;gap:2px;overflow-x:auto}
+nav a{flex:none;display:flex;gap:8px;align-items:center;color:var(--mute);text-decoration:none;font-weight:500;padding:10px 12px;min-height:44px;border-radius:10px}
+nav a:hover{color:var(--blue);background:var(--bluep)}
+nav .ic{width:18px;height:18px}
+.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"cd cal" "day cal" "cr cal";gap:18px 32px;align-items:start}
+.cd{grid-area:cd}.cal{grid-area:cal}.day{grid-area:day}.cr{grid-area:cr}
+.cdrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big{font-weight:700;font-size:clamp(68px,9vw,104px);line-height:1;color:var(--blue);letter-spacing:-.04em}
+.cdrow span{font-size:20px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:13px;color:var(--mute)}
+.ch{display:flex;justify-content:space-between;gap:8px 12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ch>span{font-size:14px;color:var(--mute)}
+.tg{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:500}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--bg0);border-color:var(--ink)}
+.tg:disabled{cursor:default;opacity:.7}
+.tg .ic{width:16px;height:16px}
+.it{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;background:none;border:0;padding:6px 4px;text-align:start;cursor:pointer;border-radius:12px}
+.it:hover{background:var(--bluep)}
+.it .box{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--bluel);display:grid;place-items:center;color:transparent;background:var(--card)}
+.it .box .ic{width:14px;height:14px}
+.it[aria-pressed=true] .box{background:var(--blue);border-color:var(--blue);color:#fff}
+.it[aria-pressed=true] .tx{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--bluel)}
+.it .tx small{display:block;font-size:13px;color:var(--mute);text-decoration:none}
+.sub{font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 2px}
+.note{font-size:14px;color:var(--mute);padding:8px 4px}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+.crit{padding:8px 0}
+.crit+.crit{border-top:1px solid var(--line)}
+.cr1,.cr2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cr1 b{font-weight:600}
+.cr2{font-size:13px;color:var(--mute)}
+.track{position:relative;height:8px;border-radius:4px;background:var(--bluep);margin:7px 0}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--bluel)}
+.fill.ok{background:var(--blue)}.fill.no{background:var(--red)}
+.tick{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--ink)}
+b.ok{color:var(--blue)}b.no{color:var(--red)}
+.cal{padding:14px 12px 12px}
+.calh{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;align-items:center;padding:0 6px 8px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend span{display:flex;gap:5px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1.5px solid var(--bluel)}
+.row{display:grid;grid-template-columns:5em repeat(7,minmax(0,1fr));align-items:center;gap:0 2px}
+.row.head{font-size:13px;font-weight:600;color:var(--mute);text-align:center;padding-bottom:2px}
+.row.cur{background:var(--bluep);border-radius:10px}
+.wl{font-size:12px;color:var(--mute);line-height:1.2;padding-inline-start:6px}
+.wl b{color:var(--ink);font-size:13px;font-weight:600;display:block}
+.cell{position:relative;display:grid;place-items:center;background:none;border:0;padding:0;height:40px;cursor:pointer;border-radius:10px}
+.cell:hover{background:var(--bluep)}
+.cell i{width:min(30px,100%);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--bluel);display:grid;place-items:center;font:500 12px/1 "IBM Plex Sans Thai",sans-serif;font-style:normal;color:var(--ink);background:var(--card)}
+.cell.l1 i{background:color-mix(in srgb,var(--blue) 22%,var(--card))}
+.cell.l2 i{background:color-mix(in srgb,var(--blue) 55%,var(--card));color:#fff;border-color:var(--blue)}
+.cell.l3 i{background:var(--blue);border-color:var(--blue);color:#fff}
+.cell.busy i{background:var(--busy);border-color:var(--busy);color:var(--mute);text-decoration:line-through}
+.cell.past.l0.has i{border-color:var(--red)}
+.cell.today i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.cell.sel{background:var(--bluel)}
+.cell.exam i{background:var(--ink);border-color:var(--ink);color:var(--bg0);font-weight:700}
+.dots{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);display:flex;gap:2px}
+.dots s{width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.ph{font-size:12px;font-weight:600;color:var(--blue);padding:8px 6px 2px}
+.sec-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.sec-h .chip{width:44px;height:44px;border-radius:12px}
+.sec-h p{margin:4px 0 0;color:var(--mute);max-width:64ch}
+.plan{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+.side{display:grid;gap:16px;position:sticky;top:64px}
+.days7{display:flex;flex-wrap:wrap;gap:6px}
+.days7 .tg{min-width:52px;justify-content:center}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{filter:brightness(.97)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.warn{display:flex;gap:10px;align-items:center;background:var(--bluep);border:1px solid var(--bluel);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.warn.red{border-color:color-mix(in srgb,var(--red) 40%,transparent);color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--card))}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kv div{background:var(--bluep);border-radius:12px;padding:8px 10px}
+.kv b{display:block;font-size:20px}
+.kv span{font-size:12px;color:var(--mute)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+details.now{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+summary{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;padding:10px 16px;min-height:52px;cursor:pointer;list-style:none;border-radius:16px}
+summary::-webkit-details-marker{display:none}
+summary .ic{width:16px;height:16px;color:var(--mute);transition:transform .15s}
+details[open] summary>.ic:first-child{transform:rotate(90deg)}
+summary em{font-style:normal;font-size:12px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:1px 10px}
+summary .ph2{font-size:13px;color:var(--blue);font-weight:500}
+summary .dr{color:var(--mute);font-size:14px}
+summary .cnt{margin-inline-start:auto;font-size:14px;font-weight:600}
+.dlist{padding:0 12px 10px}
+.dl{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.dl .dd{font-size:14px;font-weight:600;padding-top:12px;line-height:1.2}
+.dl .dd small{display:block;font-weight:400;color:var(--mute)}
+.dl.today .dd{color:var(--blue)}
+.dl .free{font-size:14px;color:var(--mute);padding:12px 4px}
+.rh li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.rh ol{list-style:none;margin:0;padding:0}
+.rh b.t{color:var(--blue);font-variant-numeric:tabular-nums}
+.rh h4{margin:12px 0 2px;font-size:14px}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.tcol{display:grid;gap:20px}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin-bottom:6px}
+.sh .chip{width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff}
+.sh .chip .ic{width:22px;height:22px}
+.sh .pc{font-size:22px;font-weight:700;color:var(--blue)}
+.sh .track{grid-column:1/-1}
+.trow{display:grid;grid-template-columns:auto minmax(0,1fr) repeat(3,44px);gap:0 10px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.trow.hd{border:0;font-size:12px;font-weight:600;color:var(--mute);text-align:center;padding:0}
+.trow .nm{line-height:1.35;font-weight:500}
+.trow .nm small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.trow .it{justify-content:center;padding:0;width:44px;min-height:44px}
+.mock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.form{display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:auto minmax(0,1fr) 7em;gap:12px;align-items:center}
+.fr label{font-weight:500;line-height:1.3}
+.fr label small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+input,textarea{font:16px "IBM Plex Sans Thai",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 16px}
+.fig{position:relative;min-height:180px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px "IBM Plex Sans Thai",sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.gl{stroke:var(--line)}.th{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 4}
+.ax{fill:var(--mute)}.thl{fill:var(--ink);font-weight:600}
+.pl{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.pok{fill:var(--blue)}.pno{fill:var(--red)}.lv{fill:var(--ink);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{color:var(--mute);font-weight:600;font-size:13px}
+th:first-child,td:first-child{text-align:left}
+td .x{background:none;border:0;color:var(--mute);cursor:pointer;min-height:36px;padding:0 6px;display:inline-flex;align-items:center}
+.io{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.io p{margin:0 0 8px}
+textarea{min-height:100px;resize:vertical;font-size:14px}
+footer{font-size:13px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg0);padding:10px 16px;border-radius:12px;display:none;gap:14px;align-items:center;z-index:9;max-width:calc(100% - 32px);font-size:15px}
+#toast.on{display:flex}
+#toast button{background:none;border:0;color:var(--bg0);font-weight:700;text-decoration:underline;cursor:pointer;min-height:36px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:960px){.plan,.mock,.io{grid-template-columns:minmax(0,1fr)}.side{position:static}.charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"cd" "cal" "day" "cr"}.topics{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:3.9em repeat(7,minmax(0,1fr))}.wl b{font-size:12px}.cell i{font-size:11px}.stats{grid-template-columns:minmax(0,1fr)}.stat{padding:8px 12px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute)}.fr{grid-template-columns:auto minmax(0,1fr) 5.5em}.trow{gap:0 6px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-calc" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM7 5v4h10V5zm0 7v2.2h2.2V12zm3.9 0v2.2h2.2V12zm3.9 0v2.2H17V12zM7 16v2.2h2.2V16zm3.9 0v2.2h2.2V16zm3.9 0v2.2H17V16z"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><rect x="3" y="14" width="4.5" height="7" rx="1.2"/><rect x="9.75" y="9" width="4.5" height="12" rx="1.2"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2"/></symbol>
+<symbol id="i-op" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm4 4.5v3.5H7.5v2H11v3.5h2V13h3.5v-2H13V7.5z"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 6.5V14h6V9.5zm8 0V14h6V9.5zM5 16v3h6v-3zm8 0v3h6v-3z"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7.5 3 2.5 8l5 5V9.5H19v-3H7.5zM16.5 11v3.5H5v3h11.5V21l5-5z"/></symbol>
+<symbol id="i-gt" viewBox="0 0 24 24"><path d="M3 5.2 12 12l-9 6.8v-3.6L7.4 12 3 8.8zM12 5.2 21 12l-9 6.8v-3.6l4.4-3.2L12 8.8z"/></symbol>
+<symbol id="i-venn" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6.5"/><circle cx="15.5" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 3h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M19 8h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3.5L15.5 18H11a2 2 0 0 1-2-2h6a4 4 0 0 0 4-4z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.5 10v2h9v-2zm0 4v2h6v-2z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4.6c3.2-1.6 6.6-1.4 9 .6v15.2c-2.6-1.8-5.8-2-9-.6zM22 4.6c-3.2-1.6-6.6-1.4-9 .6v15.2c2.6-1.8 5.8-2 9-.6z"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="7.5" y="2" width="14" height="16" rx="2.5" opacity=".45"/><rect x="2.5" y="6" width="14" height="16" rx="2.5"/></symbol>
+<symbol id="i-blocks" viewBox="0 0 24 24"><rect x="2.5" y="13.5" width="9" height="7.5" rx="1.6"/><rect x="12.5" y="13.5" width="9" height="7.5" rx="1.6"/><rect x="7.5" y="4" width="9" height="7.5" rx="1.6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14.2 16.3l2.1-2.1 5.3 5.3a1.5 1.5 0 0 1-2.1 2.1z"/></symbol>
+<symbol id="i-gov" viewBox="0 0 24 24"><path d="M12 2l9.5 5v2.5h-19V7zM4.5 11h3v7h-3zm6 0h3v7h-3zm6 0h3v7h-3zM2.5 19.5h19V22h-19z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2l8.5 3.2V11c0 5-3.5 9.4-8.5 11-5-1.6-8.5-6-8.5-11V5.2zm-1.4 13.6 6.1-6.1-1.4-1.4-4.7 4.7-2-2-1.4 1.4z"/></symbol>
+<symbol id="i-stamp" viewBox="0 0 24 24"><path d="M9 2h6v3.5a3 3 0 0 1-1.6 2.7L14 13h5a2 2 0 0 1 2 2v2.5H3V15a2 2 0 0 1 2-2h5l.6-4.8A3 3 0 0 1 9 5.5zM4 19.5h16V22H4z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M11 3h2v16h4v2.5H7V19h4z"/><path d="M3.5 6h17v2h-17z"/><path d="M2 14 6 8l4 6a4 3 0 0 1-8 0zM14 14l4-6 4 6a4 3 0 0 1-8 0z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.3l-1.5-1.3C5.4 15.4 2 12.4 2 8.6 2 5.5 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.5 22 8.6c0 3.8-3.4 6.8-8.5 11.4z"/></symbol>
+<symbol id="i-gavel" viewBox="0 0 24 24"><g transform="rotate(-45 12 10)"><rect x="7" y="2.5" width="10" height="6" rx="1.6"/><rect x="10.8" y="8" width="2.4" height="11" rx="1"/></g><rect x="3" y="19" width="11" height="3" rx="1.2"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1zm-2 8.5v2h10v-2zm0 4v2h10v-2zm0 4v1.5h6v-1.5z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1.2 4.5v6.2l5 3 1.2-2-3.8-2.2v-5z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.5 2c1 3.6 5.5 5.8 5.5 11a6 6 0 0 1-12 0c0-2.8 1.6-4.5 2.8-5.8.2 1.9 1.1 3 2.4 3.3C10.6 8 11 5.2 12.5 2z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2h2.2v2h5.6V2H17v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zM5 9.5V20h14V9.5zm2 2h3v3H7zm5 0h3v3h-3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="4" width="4" height="4" rx="1"/><rect x="9" y="5" width="12" height="2" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="9" y="11" width="12" height="2" rx="1"/><rect x="3" y="16" width="4" height="4" rx="1"/><rect x="9" y="17" width="12" height="2" rx="1"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.8 13a8 8 0 1 1-2.6-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M21.5 2.5v7.5h-7.5z"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v4.5H2V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 2v1h6V5zM2 14.5h8v2h4v-2h8V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.6 4.4 12 3 13.4l6 6L21 7.4 19.6 6z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 2h11a2 2 0 0 1 2 2v12h-2.5V4.5H8z"/><rect x="3" y="6.5" width="13" height="15.5" rx="2"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M9 2.5h6l1 2h4.5v2.5h-17V4.5H8zM5 8.5h14l-1.2 13H6.2z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M8.6 4.5 16.1 12l-7.5 7.5-2.1-2.1L11.9 12 6.5 6.6z"/></symbol>
+<symbol id="i-grad" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9z"/><path d="M5 13.2V17c0 1.7 3.1 3.5 7 3.5s7-1.8 7-3.5v-3.8l-7 3.8z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 19 9.6 4.8 4.8 0 0 1 18 19z"/></symbol>
+</defs></svg>
+
+<header class="band" id="top"><div class="in top">
+  <div class="brand"><span class="chip"><svg class="ic"><use href="#i-grad"/></svg></span><div><h1>ตารางอ่านสอบ ก.พ. 2570</h1><div class="mute" style="font-size:15px">ภาค ก. ระดับปริญญาตรี · 100 ข้อ</div></div></div>
+  <div class="meta">
+    <div><svg class="ic"><use href="#i-target"/></svg>วันสอบ <b>ศุกร์ 26 มี.ค. 2570</b></div>
+    <div><svg class="ic"><use href="#i-cloud"/></svg><b id="sync">บันทึกในเบราว์เซอร์นี้</b></div>
+  </div>
+</div></header>
+<nav aria-label="ส่วนของหน้า"><div class="in">
+  <a href="#top"><svg class="ic"><use href="#i-cal"/></svg>วันนี้</a>
+  <a href="#plan"><svg class="ic"><use href="#i-list"/></svg>ตารางรายวัน</a>
+  <a href="#topics"><svg class="ic"><use href="#i-check"/></svg>เช็กลิสต์หัวข้อ</a>
+  <a href="#mock"><svg class="ic"><use href="#i-bars"/></svg>สอบจำลอง</a>
+  <a href="#data"><svg class="ic"><use href="#i-cloud"/></svg>สำรองข้อมูล</a>
+</div></nav>
+
+<main>
+<section class="band"><div class="in hero">
+  <div class="cd">
+    <div class="cdrow"><b class="big num" id="cd-n">117</b><span id="cd-t">วันก่อนสอบ</span></div>
+    <div id="cd-sub" class="mute"></div>
+    <div class="stats">
+      <div class="stat"><span class="chip"><svg class="ic"><use href="#i-flame"/></svg></span><div><b class="num" id="st-streak">0</b><span>วันติดต่อกัน</span></div></div>
+      <div class="stat"><span class="chip"><svg class="ic"><use href="#i-cal"/></svg></span><div><b class="num" id="st-days">0</b><span>วันที่ได้อ่าน</span></div></div>
+      <div class="stat"><span class="chip"><svg class="ic"><use href="#i-check"/></svg></span><div><b class="num" id="st-all">0%</b><span>ความคืบหน้ารวม</span></div></div>
+    </div>
+  </div>
+  <div class="day card" id="day"></div>
+  <div class="cr card">
+    <div class="ch"><h3>เกณฑ์ผ่าน ป.ตรี</h3><span id="cr-t">ยังไม่มีผลสอบจำลอง</span></div>
+    <div id="cr-list"></div>
+  </div>
+  <div class="cal card">
+    <div class="calh"><h3>ปฏิทิน 17 สัปดาห์</h3>
+      <div class="legend"><span><i></i>มีงาน</span><span><i style="background:var(--blue);border-color:var(--blue)"></i>ทำครบ</span><span><i style="background:var(--busy);border-color:var(--busy)"></i>ไม่ว่าง</span><span><i style="border-color:var(--red)"></i>ค้าง</span></div>
+    </div>
+    <div id="cal"></div>
+  </div>
+</div></section>
+
+<section class="band" id="plan"><div class="in">
+  <div class="sec-h"><span class="chip"><svg class="ic"><use href="#i-list"/></svg></span><div><h2>ตารางอ่านรายวัน</h2><p>งานทั้งหมดถูกกระจายลงวันว่างจนถึง 25 มี.ค. (เสาร์–อาทิตย์รับงานได้ 2 ช่วง) ตั้งวันไม่ว่างแล้วกดจัดตารางใหม่ งานที่ยังไม่เสร็จจะเลื่อนไปวันว่างถัดไปตามลำดับ</p></div></div>
+  <div class="plan">
+    <div id="weeks"></div>
+    <aside class="side">
+      <div class="card">
+        <div class="ch"><h3>ปรับตาราง</h3></div>
+        <div class="sub">วันที่ไม่ว่างประจำทุกสัปดาห์</div>
+        <div class="days7" id="off"></div>
+        <div class="sub">ไม่ว่างเป็นบางวัน</div>
+        <div class="note" style="padding:0">แตะวันในปฏิทินด้านบน แล้วกด “ไม่ว่างวันนี้”</div>
+        <div class="kv" id="kv"></div>
+        <div id="warn"></div>
+        <div class="btns"><button class="btn pri" data-act="regen" data-fid="regen"><svg class="ic"><use href="#i-refresh"/></svg>จัดตารางใหม่ตั้งแต่วันนี้</button></div>
+      </div>
+      <div class="card rh">
+        <div class="ch"><h3>จังหวะการอ่านต่อวัน</h3><svg class="ic mute"><use href="#i-clock"/></svg></div>
+        <h4>จันทร์–ศุกร์ (1 ช่วง)</h4>
+        <ol><li><b class="t">19:30</b><span>ศัพท์อังกฤษ 20 คำ</span></li><li><b class="t">19:45</b><span>งานตามตาราง 1 ชั่วโมง</span></li><li><b class="t">20:45</b><span>โจทย์คณิต 10 ข้อ + อ่านกฎหมาย 30 นาที</span></li></ol>
+        <h4>เสาร์–อาทิตย์ (2 ช่วง)</h4>
+        <ol><li><b class="t">09:00</b><span>ช่วงที่ 1 หรือข้อสอบจำลอง 3 ชั่วโมง</span></li><li><b class="t">13:30</b><span>ช่วงที่ 2 แล้วจดข้อผิดลงสมุด</span></li></ol>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="topics"><div class="in">
+  <div class="sec-h"><span class="chip"><svg class="ic"><use href="#i-check"/></svg></span><div><h2>เช็กลิสต์รายหัวข้อ</h2><p>สามช่องของแต่ละหัวข้อ: อ่านเนื้อหาแล้ว, ฝึกโจทย์แล้ว, ทวนจนมั่นใจ</p></div></div>
+  <div class="topics" id="tp"></div>
+</div></section>
+
+<section class="band" id="mock"><div class="in">
+  <div class="sec-h"><span class="chip"><svg class="ic"><use href="#i-bars"/></svg></span><div><h2>คะแนนสอบจำลอง</h2><p>กรอกจำนวนข้อที่ตอบถูก ผลเทียบเกณฑ์แสดงทันที บันทึกแล้วจะเห็นแนวโน้มด้านล่าง</p></div></div>
+  <div class="mock">
+    <form class="form card" id="mk-form" autocomplete="off">
+      <div class="fr"><span class="chip"><svg class="ic"><use href="#i-cal"/></svg></span><label for="mk-date">วันที่สอบจำลอง</label><input type="date" id="mk-date"></div>
+      <div class="fr"><span class="chip"><svg class="ic"><use href="#i-calc"/></svg></span><label for="mk-m">คณิตศาสตร์และความสามารถทั่วไป<small>เต็ม 35 ข้อ</small></label><input type="number" inputmode="numeric" id="mk-m" min="0" max="35" placeholder="0–35"></div>
+      <div class="fr"><span class="chip"><svg class="ic"><use href="#i-book"/></svg></span><label for="mk-t">ภาษาไทย<small>เต็ม 15 ข้อ</small></label><input type="number" inputmode="numeric" id="mk-t" min="0" max="15" placeholder="0–15"></div>
+      <div class="fr"><span class="chip"><svg class="ic"><use href="#i-chat"/></svg></span><label for="mk-e">ภาษาอังกฤษ<small>เต็ม 25 ข้อ</small></label><input type="number" inputmode="numeric" id="mk-e" min="0" max="25" placeholder="0–25"></div>
+      <div class="fr"><span class="chip"><svg class="ic"><use href="#i-scale"/></svg></span><label for="mk-l">กฎหมาย<small>เต็ม 25 ข้อ</small></label><input type="number" inputmode="numeric" id="mk-l" min="0" max="25" placeholder="0–25"></div>
+      <div class="btns"><button class="btn pri" type="submit"><svg class="ic"><use href="#i-check"/></svg>บันทึกผลสอบ</button><button class="btn" type="reset">ล้างช่อง</button></div>
+    </form>
+    <div class="card"><div class="ch"><h3>ผลเทียบเกณฑ์</h3><span>ระดับปริญญาตรี</span></div><div id="mk-live"></div><div class="tot" id="mk-tot"></div></div>
+  </div>
+  <div class="charts">
+    <div class="card mc"><h3>คิดวิเคราะห์ (คณิต+ไทย)</h3><div class="fig"><svg data-c="g" role="img" aria-label="แนวโน้มคะแนนคิดวิเคราะห์"></svg></div></div>
+    <div class="card mc"><h3>ภาษาอังกฤษ</h3><div class="fig"><svg data-c="e" role="img" aria-label="แนวโน้มคะแนนภาษาอังกฤษ"></svg></div></div>
+    <div class="card mc"><h3>กฎหมาย</h3><div class="fig"><svg data-c="l" role="img" aria-label="แนวโน้มคะแนนกฎหมาย"></svg></div></div>
+  </div>
+  <div class="card scroll" id="mk-hist"></div>
+</div></section>
+
+<section class="band" id="data"><div class="in">
+  <div class="sec-h"><span class="chip"><svg class="ic"><use href="#i-cloud"/></svg></span><div><h2>สำรองข้อมูล</h2><p>เปิดผ่านบัญชี Claude แล้วข้อมูลจะซิงก์ข้ามอุปกรณ์อัตโนมัติ และเก็บสำเนาในเบราว์เซอร์ด้วย</p></div></div>
+  <div class="io">
+    <div class="card"><p>คัดลอกข้อมูลทั้งหมดเป็นข้อความ เก็บไว้ในโน้ตหรืออีเมลตัวเอง</p>
+      <div class="btns"><button class="btn pri" data-act="copy"><svg class="ic"><use href="#i-copy"/></svg>คัดลอกข้อมูลสำรอง</button><button class="btn" data-act="reset"><svg class="ic"><use href="#i-trash"/></svg><span>ล้างข้อมูลทั้งหมด</span></button></div></div>
+    <div class="card"><label for="io-t"><p>นำเข้า: วางข้อความสำรอง แล้วกดนำเข้า (แทนที่ข้อมูลปัจจุบัน)</p></label><textarea id="io-t" spellcheck="false"></textarea>
+      <div class="btns"><button class="btn" data-act="import">นำเข้าข้อมูล</button></div></div>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="in">เกณฑ์ผ่านภาค ก. ระดับปริญญาตรี: คณิตศาสตร์และความสามารถทั่วไป + ภาษาไทย รวมกัน ≥ 60%, ภาษาอังกฤษ ≥ 50%, กฎหมาย (ความรู้และลักษณะการเป็นข้าราชการที่ดี) ≥ 60% · ตรวจสอบรายละเอียดล่าสุดจากประกาศของสำนักงาน ก.พ.</div></footer>
+<div id="toast" role="status" aria-live="polite"><span id="toast-m"></span><button id="toast-u" type="button">เลิกทำ</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,c)=>`<svg class="ic${c?' '+c:''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const DAY=864e5,START=new Date(2026,10,29),EXAM=new Date(2027,2,26),WN=17;
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const today0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const diff=(a,b)=>Math.round((a-b)/DAY);
+const thd=(d,o)=>d.toLocaleDateString('th-TH',o||{day:'numeric',month:'short'});
+const fromKey=k=>{const p=k.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+const isK=k=>typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k);
+const WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
+
+const SUBJ=[
+ {k:'m',icon:'calc',name:'คณิตศาสตร์และความสามารถทั่วไป',q:35,topics:[['อนุกรม','ผลต่างคงที่ ผลต่างหลายชั้น อนุกรมซ้อน/สลับ','bars'],['คณิตศาสตร์ทั่วไป','ร้อยละ อัตราส่วน กำไร-ขาดทุน ความเร็ว งาน-เวลา','calc'],['โอเปอเรต','เครื่องหมายสมมติ แทนค่าตามนิยาม','op'],['ตาราง','อ่านค่า ร้อยละเพิ่ม/ลด ประมาณค่า','table'],['อุปมาอุปไมย','ความสัมพันธ์ของคู่คำ','swap'],['เงื่อนไขสัญลักษณ์','เทียบ > < = หลายชั้น','gt'],['เงื่อนไขภาษา','ทุก / บาง / ไม่มี และข้อสรุปที่แน่นอน','venn']]},
+ {k:'t',icon:'book',name:'ภาษาไทย',q:15,topics:[['ประโยคสนทนา','เลือกถ้อยคำให้เหมาะกับบริบท','chat'],['บทความสั้น','ใจความสำคัญ จุดประสงค์ผู้เขียน','doc'],['บทความยาว','ตีความ อนุมาน น้ำเสียงผู้เขียน','book']]},
+ {k:'e',icon:'chat',name:'ภาษาอังกฤษ',q:25,topics:[['ประโยคสนทนา','Conversation','chat'],['คำศัพท์และสำนวน','Vocabulary & Idioms','cards'],['โครงสร้างประโยค','Structure / Grammar','blocks'],['อ่านและทำความเข้าใจเนื้อเรื่อง','Reading Comprehension','search']]},
+ {k:'l',icon:'scale',name:'กฎหมาย',q:25,topics:[['พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน','พ.ศ. 2534 และฉบับแก้ไข','gov'],['พ.ร.ฎ. หลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี','พ.ศ. 2546','shield'],['พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง','พ.ศ. 2539','stamp'],['พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่','พ.ศ. 2539','scale'],['พ.ร.บ. มาตรฐานทางจริยธรรม','พ.ศ. 2562','heart'],['ประมวลกฎหมายอาญา ความผิดต่อตำแหน่งหน้าที่ราชการ','มาตรา 147–166','gavel']]}
+];
+const SICON={m:'calc',t:'book',e:'chat',l:'scale',x:'clip'};
+const STAGES=['อ่าน','ฝึก','ทวน'];
+const HABITS=[['ศัพท์อังกฤษ 20 คำ','cards'],['โจทย์คณิต 10 ข้อ','calc'],['อ่านกฎหมาย 30 นาที','scale']];
+const PHASE=w=>w<=6?'ปูพื้นฐาน':w<=12?'ฝึกโจทย์เข้มข้น':w<=16?'ข้อสอบเสมือนจริง':'โค้งสุดท้าย';
+// [subject, text, flag] flag: 'mock' = full mock exam (one weekend session), 1 = single session
+const WEEKS=[
+ [['m','อนุกรม: ผลต่างคงที่ ผลต่าง 2 ชั้น อนุกรมคูณ/หาร ฝึก 40 ข้อ'],['t','บทความสั้น: หาใจความสำคัญและจุดประสงค์ผู้เขียน 20 ข้อ'],['e','เริ่มสมุดศัพท์: คำศัพท์งานราชการ/สำนักงาน 100 คำ'],['l','ระเบียบบริหารราชการแผ่นดิน รอบ 1: หลักทั่วไปและระเบียบบริหารส่วนกลาง'],['x','Pre-test ชุดเต็ม 100 ข้อ 3 ชั่วโมง แล้วบันทึกคะแนน','mock']],
+ [['m','อนุกรมซ้อน อนุกรมสลับ อนุกรมเศษส่วน 40 ข้อ'],['m','คณิตทั่วไป: ร้อยละ อัตราส่วน กำไร-ขาดทุน ดอกเบี้ย'],['t','ประโยคสนทนา: เลือกถ้อยคำให้เหมาะกับสถานการณ์ 20 ข้อ'],['e','Conversation: ทักทาย ขอบคุณ ขอโทษ ขอร้อง เสนอความช่วยเหลือ 30 ข้อ'],['l','ระเบียบบริหารฯ: ส่วนภูมิภาค ส่วนท้องถิ่น การมอบอำนาจ รักษาราชการแทน']],
+ [['m','คณิตทั่วไป: ความเร็ว-ระยะทาง งาน-เวลา อายุ ค่าเฉลี่ย 40 ข้อ'],['m','โอเปอเรต (เครื่องหมายสมมติ) 30 ข้อ'],['t','บทความยาว: ตีความ อนุมาน น้ำเสียงผู้เขียน 2 บทความ'],['e','Grammar: Tenses และ Subject–Verb Agreement'],['l','พ.ร.ฎ. บริหารกิจการบ้านเมืองที่ดี: เป้าหมาย การลดขั้นตอน การประเมินผล']],
+ [['m','ตาราง: อ่านค่า ร้อยละเพิ่ม/ลด ใช้การประมาณค่า 30 ข้อ'],['m','อุปมาอุปไมย: ความสัมพันธ์ของคู่คำ 40 ข้อ'],['e','Grammar: Parts of speech, Passive voice, Conditionals'],['e','Reading: 2 บทความ ฝึกจับใจความและหารายละเอียด'],['l','วิธีปฏิบัติราชการทางปกครอง รอบ 1: คำสั่งทางปกครอง เจ้าหน้าที่ คู่กรณี']],
+ [['m','เงื่อนไขสัญลักษณ์: เทียบ > < = หลายชั้น 30 ข้อ'],['l','วิธีปฏิบัติฯ ต่อ: การอุทธรณ์ ระยะเวลา การเพิกถอนคำสั่ง การบังคับทางปกครอง'],['e','ศัพท์และสำนวน: idioms / phrasal verbs ที่ออกบ่อย 50 คำ'],['x','ทำสมุดสรุปเล่มเดียว รวมสูตรคณิตและมาตราที่จำยาก',1]],
+ [['m','เงื่อนไขภาษา: ทุก / บาง / ไม่มี ข้อสรุปที่แน่นอน 30 ข้อ'],['l','ความรับผิดทางละเมิดของเจ้าหน้าที่: การไล่เบี้ย จงใจ/ประมาทเลินเล่ออย่างร้ายแรง'],['l','มาตรฐานทางจริยธรรม และประมวลกฎหมายอาญา ม.147–166'],['e','Grammar: Relative clause, Comparison, Gerund/Infinitive'],['x','ข้อสอบจำลองชุดที่ 2 (100 ข้อ 3 ชั่วโมง) และวิเคราะห์ข้อผิด','mock']],
+ [['m','อนุกรม + โอเปอเรต 80 ข้อ จับเวลาไม่เกิน 1 นาทีต่อข้อ'],['t','บทความสั้นและยาว 30 ข้อ'],['e','Conversation 40 ข้อ'],['l','ข้อสอบระเบียบบริหารราชการแผ่นดิน 50 ข้อ']],
+ [['m','คณิตทั่วไป + ตาราง 60 ข้อ'],['t','ประโยคสนทนา 30 ข้อ'],['e','Vocabulary & Idioms 50 ข้อ'],['l','ข้อสอบ พ.ร.ฎ. บ้านเมืองที่ดี + วิธีปฏิบัติราชการทางปกครอง 50 ข้อ']],
+ [['m','อุปมาอุปไมย + เงื่อนไขสัญลักษณ์ + เงื่อนไขภาษา 60 ข้อ'],['e','Structure 50 ข้อ'],['l','ข้อสอบละเมิด + จริยธรรม + ประมวลกฎหมายอาญา 50 ข้อ'],['x','ข้อสอบจำลองชุดที่ 3 และบันทึกคะแนน','mock']],
+ [['x','แก้จุดอ่อน: 2 หัวข้อที่คะแนนต่ำสุดจากชุดที่ 3 หัวข้อละ 40 ข้อ'],['t','บทความยาว 3 บทความ'],['e','Reading 4 บทความ จับเวลา'],['l','อ่านกฎหมายรอบ 2 ครบ 6 ฉบับ เน้นตัวเลข ระยะเวลา ผู้มีอำนาจ']],
+ [['m','คณิตรวมทุกหัวข้อ 70 ข้อ จับเวลา'],['t','ภาษาไทยรวม 30 ข้อ'],['e','Conversation + Vocabulary 50 ข้อ'],['l','ข้อสอบกฎหมายรวม 60 ข้อ']],
+ [['x','ข้อสอบจำลองชุดที่ 4 และวิเคราะห์ข้อผิด','mock'],['e','Structure + Reading 40 ข้อ'],['l','ทำตารางสรุปตัวเลขและระยะเวลาในกฎหมายทุกฉบับ'],['m','ทวนเทคนิคลัดของอนุกรมและตาราง',1]],
+ [['x','ข้อสอบจำลองชุดที่ 5 เริ่ม 09:00 ให้ตรงเวลาสอบจริง','mock'],['x','สมุดข้อผิด: จดทุกข้อที่ผิดพร้อมเหตุผล',1],['l','อ่านกฎหมายรอบ 3 เฉพาะสรุป'],['e','Reading + Vocabulary']],
+ [['x','ข้อสอบจำลองชุดที่ 6','mock'],['m','ทวนสูตรและเทคนิคลัดในสมุดสรุป',1],['t','ภาษาไทย 30 ข้อ'],['l','ข้อสอบกฎหมาย 50 ข้อ']],
+ [['x','ข้อสอบจำลองชุดที่ 7','mock'],['x','ทวนสมุดข้อผิดทั้งเล่ม'],['e','Structure จุดที่ผิดบ่อย',1],['l','ทวนประมวลกฎหมายอาญา ม.147–166 และจริยธรรม',1]],
+ [['x','ข้อสอบจำลองชุดที่ 8 (ชุดสุดท้าย)','mock'],['x','ตรวจประกาศ: เลขที่นั่งสอบ สนามสอบ การแต่งกาย สิ่งที่ต้องนำไป',1],['x','ทวนสมุดสรุปเล่มเดียว',1]],
+ [['x','ทวนเบา ๆ เฉพาะสมุดสรุป ไม่เริ่มเรื่องใหม่',1],['x','เตรียมบัตรประชาชน บัตรประจำตัวสอบ และอุปกรณ์ตามประกาศ',1],['x','วางแผนเดินทางไปสนามสอบ นอนให้พอ',1]]
+];
+const SESS=[];
+WEEKS.forEach((ts,wi)=>ts.forEach((t,ti)=>{const tid='w'+(wi+1)+'-'+ti,mock=t[2]==='mock',n=(mock||t[2]===1)?1:2;
+  for(let p=1;p<=n;p++)SESS.push({id:tid+'.'+p,tid,k:t[0],text:t[1],p,n,w:mock?2:1,mock,wk:wi+1})}));
+const SIDX={};SESS.forEach((s,i)=>SIDX[s.id]=i);
+
+const clampN=(v,mx)=>{v=Math.round(Number(v));return isFinite(v)?Math.max(0,Math.min(mx,v)):0};
+const blank=()=>({v:2,topics:{},days:{},mocks:[],busy:{},off:[],sched:{},done:{},updatedAt:0});
+const byDate=(a,b)=>a.date<b.date?-1:a.date>b.date?1:0;
+function norm(d){
+  const s=blank();if(!d||typeof d!=='object')return s;
+  if(d.topics&&typeof d.topics==='object')for(const k in d.topics){const a=d.topics[k];if(Array.isArray(a))s.topics[k]=[0,1,2].map(i=>a[i]?1:0)}
+  if(d.days&&typeof d.days==='object')for(const k in d.days){const a=d.days[k];if(isK(k)&&Array.isArray(a)&&a.some(Boolean))s.days[k]=HABITS.map((_,i)=>a[i]?1:0)}
+  if(Array.isArray(d.mocks))s.mocks=d.mocks.filter(m=>m&&typeof m==='object').map(m=>({id:String(m.id||Math.random().toString(36).slice(2)),date:isK(m.date)?m.date:key(today0()),m:clampN(m.m,35),t:clampN(m.t,15),e:clampN(m.e,25),l:clampN(m.l,25)})).sort(byDate);
+  if(d.busy&&typeof d.busy==='object')for(const k in d.busy)if(isK(k)&&d.busy[k])s.busy[k]=1;
+  if(Array.isArray(d.off))s.off=[...new Set(d.off.map(Number).filter(n=>n>=0&&n<=6))].sort();
+  if(d.sched&&typeof d.sched==='object')for(const k in d.sched)if(k in SIDX&&isK(d.sched[k]))s.sched[k]=d.sched[k];
+  if(d.done&&typeof d.done==='object')for(const k in d.done)if(k in SIDX&&isK(d.done[k]))s.done[k]=d.done[k];
+  if(d.tasks&&typeof d.tasks==='object')SESS.forEach(x=>{if(d.tasks[x.tid]&&!s.done[x.id])s.done[x.id]=key(today0())});
+  s.updatedAt=Number(d.updatedAt)||0;return s;
+}
+const LS='kp2570-plan';
+let state=blank();
+try{const r=localStorage.getItem(LS);if(r)state=norm(JSON.parse(r))}catch(e){}
+let selDay=key(today0());
+
+const isOff=d=>state.off.includes(d.getDay())||!!state.busy[key(d)];
+const isWE=d=>d.getDay()===0||d.getDay()===6;
+function generate(){
+  const t=today0(),days=[];
+  for(let d=t;d<EXAM;d=addD(d,1))if(!isOff(d))days.push({k:key(d),cap:isWE(d)?2:1,we:isWE(d)});
+  const sched={};
+  for(const id in state.done)sched[id]=state.sched[id]||state.done[id];
+  const pend=SESS.filter(s=>!state.done[s.id]);
+  state.sched=sched;
+  if(!days.length||!pend.length)return;
+  const C=days.reduce((a,d)=>a+d.cap,0),W=pend.reduce((a,s)=>a+s.w,0),cum=[];
+  let c=0;days.forEach(d=>{c+=d.cap;cum.push(c)});
+  let acc=0,i=0;
+  pend.forEach(s=>{
+    const tg=(acc+s.w/2)/W*C;while(i<days.length-1&&cum[i]<=tg)i++;
+    let j=i;
+    if(s.mock&&!days[j].we){let f=-1;for(let q=j+1;q<days.length&&q<=j+6;q++)if(days[q].we){f=q;break}
+      if(f<0)for(let q=j-1;q>=0&&q>=j-6;q--)if(days[q].we){f=q;break}if(f>=0)j=f}
+    sched[s.id]=days[j].k;acc+=s.w;
+  });
+}
+const ensure=()=>{if(SESS.some(s=>!state.sched[s.id]&&!state.done[s.id])&&!Object.keys(state.sched).length)generate()};
+ensure();
+function dayMap(){const m={};SESS.forEach(s=>{const k=state.done[s.id]?(state.sched[s.id]||state.done[s.id]):state.sched[s.id];if(k)(m[k]||(m[k]=[])).push(s)});return m}
+
+const CRIT=[
+  {k:'g',name:'คิดวิเคราะห์ (คณิต+ไทย)',n:50,p:60,get:x=>x.m+x.t},
+  {k:'e',name:'ภาษาอังกฤษ',n:25,p:50,get:x=>x.e},
+  {k:'l',name:'กฎหมาย',n:25,p:60,get:x=>x.l}];
+const need=c=>Math.ceil(c.n*c.p/100-1e-9);
+const critHTML=x=>CRIT.map(c=>{const nd=need(c),s=x?c.get(x):null,ok=s!=null&&s>=nd;
+  return `<div class="crit"><div class="cr1"><b>${c.name}</b><span>${s==null?'—':`<span class="num">${s}/${c.n}</span> · <span class="num">${Math.round(s/c.n*100)}%</span>`}</span></div><div class="track"><div class="fill ${s==null?'':ok?'ok':'no'}" style="width:${s==null?0:s/c.n*100}%"></div><div class="tick" style="left:${c.p}%"></div></div><div class="cr2"><span>ต้องได้อย่างน้อย <span class="num">${nd} ข้อ</span> (${c.p}%)</span>${s==null?'':`<b class="${ok?'ok':'no'}">${ok?'ผ่าน':'ขาดอีก '+(nd-s)+' ข้อ'}</b>`}</div></div>`}).join('');
+const curWeek=()=>Math.min(WN,Math.max(1,Math.floor(diff(today0(),START)/7)+1));
+const habN=k=>{const a=state.days[k];return a?a.reduce((s,v)=>s+v,0):0};
+function doneDates(){const s=new Set();for(const id in state.done)s.add(state.done[id]);return s}
+const sessHTML=(s,fid)=>`<button class="it" data-act="sess" data-id="${s.id}" data-fid="${fid}" aria-pressed="${state.done[s.id]?'true':'false'}"><span class="box">${ic('check')}</span><span class="chip">${ic(s.mock?'clock':SICON[s.k])}</span><span class="tx">${s.text}${s.n>1?`<small>ช่วงที่ ${s.p}/${s.n}</small>`:s.mock?'<small>ข้อสอบจำลอง 3 ชั่วโมง</small>':''}</span></button>`;
+
+function renderHero(dm,dd){
+  const t=today0(),tk=key(t),n=diff(EXAM,t),cw=curWeek();
+  $('#cd-n').textContent=n>=0?n:'—';
+  $('#cd-t').textContent=n>0?'วันก่อนสอบ':n===0?'วันนี้วันสอบ':'สอบผ่านไปแล้ว';
+  $('#cd-sub').textContent=`สัปดาห์ที่ ${cw} จาก ${WN} · ช่วง${PHASE(cw)}`;
+  const studied=k=>habN(k)>0||dd.has(k);
+  let st=0,d=studied(tk)?t:addD(t,-1);while(studied(key(d))){st++;d=addD(d,-1)}
+  $('#st-streak').textContent=st;
+  const all=new Set([...Object.keys(state.days),...dd]);$('#st-days').textContent=all.size;
+  let tot=SESS.length,dn=Object.keys(state.done).length;
+  SUBJ.forEach(s=>s.topics.forEach((_,i)=>{tot+=3;dn+=(state.topics[s.k+i]||[]).reduce((a,v)=>a+v,0)}));
+  $('#st-all').textContent=Math.round(dn/tot*100)+'%';
+  const last=state.mocks[state.mocks.length-1];
+  $('#cr-t').textContent=last?'ผลล่าสุด '+thd(fromKey(last.date)):'ยังไม่มีผลสอบจำลอง';
+  $('#cr-list').innerHTML=critHTML(last||null);
+  // selected day panel
+  const sd=fromKey(selDay),fut=sd>t,list=dm[selDay]||[],ex=+sd===+EXAM,offW=state.off.includes(sd.getDay());
+  let h=`<div class="ch"><h3>${selDay===tk?'วันนี้ · ':''}${thd(sd,{weekday:'long',day:'numeric',month:'long'})}</h3>`;
+  if(ex)h+=`</div><div class="warn">${ic('target')}<span>วันสอบภาค ก. ทวนเบา ๆ แล้วไปให้ถึงสนามสอบก่อนเวลา</span></div>`;
+  else if(sd<EXAM){
+    h+=offW?`<button class="tg" disabled>${ic('case')}ไม่ว่างทุกวัน${WD[sd.getDay()]}</button>`:`<button class="tg" data-act="busy" data-fid="busy" aria-pressed="${state.busy[selDay]?'true':'false'}">${ic('case')}${selDay===tk?'ไม่ว่างวันนี้':'ไม่ว่างวันนั้น'}</button>`;
+    h+='</div>';
+    if(isOff(sd))h+=`<div class="note">${list.length?'วันนี้ยังมีงานค้างอยู่ กดจัดตารางใหม่เพื่อย้ายไปวันว่าง':'วันพัก งานถูกจัดไปวันอื่นแล้ว'}</div>`;
+    if(list.length)h+=`<div class="sub">งานตามตาราง</div>`+list.map(s=>sessHTML(s,'s-'+s.id)).join('');
+    else if(!isOff(sd))h+=`<div class="note">ไม่มีงานหลัก ทำกิจวัตรประจำวันแล้วทวนสมุดข้อผิด</div>`;
+    if(!fut){const a=state.days[selDay]||[];h+=`<div class="sub">กิจวัตรประจำวัน</div>`+HABITS.map((x,i)=>`<button class="it" data-act="hab" data-i="${i}" data-fid="hab-${i}" aria-pressed="${a[i]?'true':'false'}"><span class="box">${ic('check')}</span><span class="chip">${ic(x[1])}</span><span class="tx">${x[0]}</span></button>`).join('')}
+  }else h+='</div><div class="note">หลังวันสอบ</div>';
+  $('#day').innerHTML=h;
+  // calendar
+  let c=`<div class="row head"><span></span>${WD.map(x=>`<span>${x}</span>`).join('')}</div>`;
+  for(let w=1;w<=WN;w++){
+    if(w===1||w===7||w===13||w===17)c+=`<div class="ph">${PHASE(w)}</div>`;
+    const s0=addD(START,(w-1)*7);
+    c+=`<div class="row${w===cw?' cur':''}"><span class="wl"><b>สัปดาห์ ${w}</b>${thd(s0)}</span>`;
+    for(let i=0;i<7;i++){
+      const d=addD(s0,i),k=key(d);
+      if(d>EXAM){c+='<span></span>';continue}
+      const ls=dm[k]||[],ndone=ls.filter(s=>state.done[s.id]).length,hb=habN(k),cl=['cell'];
+      let lv=0;
+      if(ls.length)lv=ndone===ls.length?3:ndone>0?2:hb?1:0;else lv=hb>=3?3:hb?1:0;
+      cl.push('l'+lv);
+      if(+d===+EXAM)cl.push('exam');else if(isOff(d)&&!ndone)cl.push('busy');
+      if(d<t)cl.push('past');if(ls.some(s=>!state.done[s.id]))cl.push('has');
+      if(k===tk)cl.push('today');if(k===selDay)cl.push('sel');
+      const lab=thd(d,{weekday:'long',day:'numeric',month:'long'})+(+d===+EXAM?' วันสอบ':isOff(d)?' ไม่ว่าง':ls.length?` งาน ${ndone}/${ls.length}`:'');
+      c+=`<button class="${cl.join(' ')}" data-act="day" data-k="${k}" data-fid="d-${k}" aria-label="${lab}"><i>${d.getDate()}</i>${ls.length&&!(isOff(d)&&!ndone)?`<span class="dots">${'<s></s>'.repeat(Math.min(3,ls.length))}</span>`:''}</button>`;
+    }
+    c+='</div>';
+  }
+  $('#cal').innerHTML=c;
+}
+
+const openW=new Set([curWeek()]);
+function renderPlan(dm){
+  const t=today0(),tk=key(t),cw=curWeek();
+  let h='';
+  for(let w=1;w<=WN;w++){
+    const s0=addD(START,(w-1)*7),e0=w===WN?EXAM:addD(s0,6);
+    let all=[],rows='';
+    for(let i=0;i<7;i++){const d=addD(s0,i);if(d>EXAM)break;const k=key(d),ls=dm[k]||[];all=all.concat(ls);
+      const ex=+d===+EXAM;
+      rows+=`<div class="dl${k===tk?' today':''}"><div class="dd">${thd(d,{weekday:'short'})} ${d.getDate()}<small>${thd(d,{month:'short'})}</small></div><div>${ex?`<div class="free">${ic('target')} วันสอบภาค ก.</div>`:ls.length?ls.map(s=>sessHTML(s,'p-'+s.id)).join(''):`<div class="free">${isOff(d)?'ไม่ว่าง':'กิจวัตรประจำวัน และทวนข้อผิด'}</div>`}</div></div>`}
+    const dn=all.filter(s=>state.done[s.id]).length;
+    const wk=all.length?PHASE(Math.round(all.reduce((a,s)=>a+s.wk,0)/all.length)):PHASE(w);
+    h+=`<details data-w="${w}" class="${w===cw?'now':''}"${openW.has(w)?' open':''}><summary>${ic('chev')}<b>สัปดาห์ ${w}</b><span class="dr">${thd(s0)} – ${thd(e0)}</span><span class="ph2">${wk}</span>${w===cw?'<em>สัปดาห์นี้</em>':''}<span class="cnt num">${dn}/${all.length}</span></summary><div class="dlist">${rows}</div></details>`;
+  }
+  $('#weeks').innerHTML=h;
+  $('#off').innerHTML=WD.map((x,i)=>`<button class="tg" data-act="off" data-i="${i}" data-fid="off-${i}" aria-pressed="${state.off.includes(i)?'true':'false'}">${x}</button>`).join('');
+  let free=0,cap=0;for(let d=t;d<EXAM;d=addD(d,1))if(!isOff(d)){free++;cap+=isWE(d)?2:1}
+  const pend=SESS.filter(s=>!state.done[s.id]),load=pend.reduce((a,s)=>a+s.w,0);
+  const over=pend.filter(s=>state.sched[s.id]&&state.sched[s.id]<tk).length,unsch=pend.filter(s=>!state.sched[s.id]).length;
+  $('#kv').innerHTML=`<div><b class="num">${pend.length}</b><span>ช่วงงานคงเหลือ</span></div><div><b class="num">${free}</b><span>วันว่างถึงวันสอบ</span></div><div><b class="num">${cap?Math.round(load/cap*100):0}%</b><span>ความแน่นของตาราง</span></div>`;
+  let w='';
+  if(over)w+=`<div class="warn red">${ic('clock')}<span>มีงานค้างจากวันก่อน ${over} ช่วง กดจัดตารางใหม่เพื่อเลื่อนไปวันว่าง</span></div>`;
+  if(unsch)w+=`<div class="warn red">${ic('case')}<span>ไม่มีวันว่างพอ ${unsch} ช่วงยังไม่ได้ลงตาราง</span></div>`;
+  else if(cap&&load>cap)w+=`<div class="warn">${ic('flame')}<span>ตารางแน่นกว่าปกติ บางวันจะมีงานมากกว่า 1 ช่วง ลองลดวันไม่ว่างลง</span></div>`;
+  $('#warn').innerHTML=w;
+}
+
+function subjHTML(s){
+  let dn=0;s.topics.forEach((_,i)=>dn+=(state.topics[s.k+i]||[]).reduce((a,v)=>a+v,0));
+  const pc=Math.round(dn/(s.topics.length*3)*100);
+  return `<div class="card"><div class="sh"><span class="chip">${ic(s.icon)}</span><div><h3>${s.name}</h3><span class="mute" style="font-size:14px">${s.q} ข้อ · ${s.topics.length} หัวข้อ</span></div><b class="pc num">${pc}%</b><div class="track"><div class="fill ok" style="width:${pc}%"></div></div></div>
+  <div class="trow hd"><span></span><span></span>${STAGES.map(x=>`<span>${x}</span>`).join('')}</div>
+  ${s.topics.map((t,i)=>{const id=s.k+i,a=state.topics[id]||[];return `<div class="trow"><span class="chip">${ic(t[2])}</span><div class="nm">${t[0]}<small>${t[1]}</small></div>${STAGES.map((g,j)=>`<button class="it" data-act="topic" data-id="${id}" data-i="${j}" data-fid="tp-${id}-${j}" aria-pressed="${a[j]?'true':'false'}" aria-label="${t[0]}: ${g}"><span class="box">${ic('check')}</span></button>`).join('')}</div>`}).join('')}</div>`;
+}
+function renderTopics(){$('#tp').innerHTML=`<div class="tcol">${subjHTML(SUBJ[0])}${subjHTML(SUBJ[1])}</div><div class="tcol">${subjHTML(SUBJ[2])}${subjHTML(SUBJ[3])}</div>`}
+
+const MK=[['m',35],['t',15],['e',25],['l',25]];
+function readMock(){const v={date:isK($('#mk-date').value)?$('#mk-date').value:key(today0()),any:false};MK.forEach(([k,mx])=>{const r=$('#mk-'+k).value;if(r!=='')v.any=true;v[k]=clampN(r,mx)});return v}
+function liveMock(){
+  const v=readMock();$('#mk-live').innerHTML=critHTML(v.any?v:null);
+  if(v.any){const all=v.m+v.t+v.e+v.l,ok=CRIT.every(c=>c.get(v)>=need(c));
+    $('#mk-tot').innerHTML=`<span>รวม <b class="num">${all}/100 ข้อ</b></span><b class="${ok?'ok':'no'}">${ok?'ผ่านครบทุกเกณฑ์':'ยังไม่ครบทุกเกณฑ์'}</b>`}
+  else $('#mk-tot').innerHTML='<span class="mute">กรอกจำนวนข้อที่ถูกในแต่ละวิชา</span>';
+}
+function renderMockHist(){
+  const ms=state.mocks;
+  $('#mk-hist').innerHTML=!ms.length?'<div class="note">ยังไม่มีผลสอบจำลอง ตารางนี้ให้ทำ Pre-test ในสัปดาห์แรก แล้วบันทึกผลที่นี่</div>':
+  `<table class="stack"><thead><tr><th>ครั้ง / วันที่</th><th>คณิต</th><th>ไทย</th><th>อังกฤษ</th><th>กฎหมาย</th><th>คิดวิเคราะห์</th><th>ผล</th><th></th></tr></thead><tbody>${ms.map((m,i)=>{const ok=CRIT.every(c=>c.get(m)>=need(c)),g=CRIT[0];
+   return `<tr><td>${i+1} · ${esc(thd(fromKey(m.date),{day:'numeric',month:'short',year:'2-digit'}))}</td><td>${esc(m.m)}/35</td><td>${esc(m.t)}/15</td><td><b class="${m.e>=need(CRIT[1])?'ok':'no'}">${esc(m.e)}/25</b></td><td><b class="${m.l>=need(CRIT[2])?'ok':'no'}">${esc(m.l)}/25</b></td><td><b class="${g.get(m)>=need(g)?'ok':'no'}">${esc(g.get(m))}/50</b></td><td><b class="${ok?'ok':'no'}">${ok?'ผ่าน':'ไม่ผ่าน'}</b></td><td><button class="x" data-act="delmock" data-id="${esc(m.id)}" aria-label="ลบผลครั้งที่ ${i+1}">${ic('trash')}</button></td></tr>`}).join('')}</tbody></table>`;
+  drawCharts();
+}
+function drawCharts(){
+  document.querySelectorAll('.mc svg').forEach(s=>{
+    const c=CRIT.find(x=>x.k===s.dataset.c),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+    const L=40,R=70,T=18,B=24,nd=need(c),ms=state.mocks,pts=ms.map(m=>c.get(m)/c.n*100);
+    const X=i=>pts.length<2?L+(W-L-R)/2:L+i*(W-L-R)/(pts.length-1),Y=v=>T+(1-v/100)*(H-T-B);
+    let g='';
+    [0,50,100].forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}%</text>`});
+    g+=`<line x1="${L}" x2="${W-R}" y1="${Y(c.p)}" y2="${Y(c.p)}" class="th"/><text x="${W-R+8}" y="${Y(c.p)+4}" class="thl">เกณฑ์ ${c.p}%</text>`;
+    if(!pts.length)g+=`<text x="${(L+W-R)/2}" y="${Y(78)}" text-anchor="middle" class="ax">ยังไม่มีข้อมูล</text>`;
+    else{
+      if(pts.length>1)g+=`<polyline points="${pts.map((v,i)=>X(i)+','+Y(v)).join(' ')}" class="pl"/>`;
+      const step=Math.max(1,Math.ceil(pts.length/Math.max(2,Math.floor((W-L-R)/32))));
+      pts.forEach((v,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="5" class="${c.get(ms[i])>=nd?'pok':'pno'}"/>`;if(i%step===0||i===pts.length-1)g+=`<text x="${X(i)}" y="${H-5}" text-anchor="middle" class="ax">${i+1}</text>`});
+      const lv=pts[pts.length-1],ly=Y(lv)<T+18?Y(lv)+20:Y(lv)-10;
+      g+=`<text x="${X(pts.length-1)}" y="${ly}" text-anchor="middle" class="lv">${Math.round(lv)}%</text>`;
+    }
+    s.innerHTML=g;
+  });
+}
+const chartRO=new ResizeObserver(drawCharts);
+document.querySelectorAll('.mc svg').forEach(s=>chartRO.observe(s));
+
+function renderAll(){
+  const ae=document.activeElement,f=ae&&ae.dataset?ae.dataset.fid:null;
+  const dm=dayMap(),dd=doneDates();
+  renderHero(dm,dd);renderPlan(dm);renderTopics();renderMockHist();liveMock();
+  if(f){const el=document.querySelector('[data-fid="'+f+'"]');if(el)el.focus({preventScroll:true})}
+}
+
+let toastT=null,undoFn=null;
+function toast(m,u){$('#toast-m').textContent=m;undoFn=u||null;$('#toast-u').style.display=u?'':'none';$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),u?6000:2600)}
+$('#toast-u').addEventListener('click',()=>{if(undoFn){undoFn();undoFn=null}$('#toast').classList.remove('on')});
+
+let ref=null,writing=false,again=false,tmr=null;
+const setSync=t=>{$('#sync').textContent=t};
+const hhmm=()=>new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+function cache(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function save(){state.updatedAt=Date.now();cache();renderAll();if(ref){clearTimeout(tmr);tmr=setTimeout(push,700)}else setSync('บันทึกในเบราว์เซอร์นี้ '+hhmm())}
+async function push(retry){
+  if(!ref)return;if(writing){again=true;return}
+  writing=true;setSync('กำลังซิงก์…');
+  try{await ref.set(JSON.parse(JSON.stringify(state)));setSync('ซิงก์แล้ว '+hhmm())}
+  catch(e){
+    if(e&&e.code==='unavailable'&&!retry){writing=false;setTimeout(()=>push(true),800+Math.random()*800);return}
+    setSync('บันทึกในเบราว์เซอร์นี้ (ซิงก์ไม่สำเร็จ)');
+    if(e&&(e.code==='invalid_argument'||e.code==='revoked'||e.code==='not_granted'))ref=null;
+  }
+  writing=false;if(again){again=false;push()}
+}
+function snapUndo(){const p=JSON.parse(JSON.stringify(state));return()=>{state=norm(p);save()}}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
+  if(a==='hab'){const i=+b.dataset.i,arr=(state.days[selDay]||HABITS.map(()=>0)).slice();arr[i]=arr[i]?0:1;if(arr.some(Boolean))state.days[selDay]=arr;else delete state.days[selDay];save()}
+  else if(a==='day'){selDay=b.dataset.k;renderAll();const el=document.querySelector('[data-fid="d-'+selDay+'"]');if(el)el.focus({preventScroll:true})}
+  else if(a==='sess'){const id=b.dataset.id;if(state.done[id])delete state.done[id];else{state.done[id]=state.sched[id]&&state.sched[id]<=key(today0())?state.sched[id]:key(today0());state.sched[id]=state.done[id]}save()}
+  else if(a==='topic'){const id=b.dataset.id,i=+b.dataset.i,t=(state.topics[id]||[0,0,0]).slice();t[i]=t[i]?0:1;state.topics[id]=t;save()}
+  else if(a==='busy'){const u=snapUndo();if(state.busy[selDay])delete state.busy[selDay];else state.busy[selDay]=1;generate();save();toast(state.busy[selDay]?'ตั้งเป็นวันไม่ว่าง และจัดตารางใหม่แล้ว':'ยกเลิกวันไม่ว่าง และจัดตารางใหม่แล้ว',u)}
+  else if(a==='off'){const u=snapUndo(),i=+b.dataset.i;state.off=state.off.includes(i)?state.off.filter(x=>x!==i):[...state.off,i].sort();generate();save();toast('จัดตารางใหม่ตามวันว่างแล้ว',u)}
+  else if(a==='regen'){const u=snapUndo();generate();save();toast('จัดตารางใหม่ตั้งแต่วันนี้แล้ว',u)}
+  else if(a==='delmock'){const u=snapUndo();state.mocks=state.mocks.filter(m=>m.id!==b.dataset.id);save();toast('ลบผลสอบแล้ว',u)}
+  else if(a==='copy'){const txt=JSON.stringify(state);const fb=()=>{$('#io-t').value=txt;$('#io-t').focus();$('#io-t').select();toast('คัดลอกจากกล่องข้อความได้เลย')};
+    try{navigator.clipboard.writeText(txt).then(()=>toast('คัดลอกข้อมูลสำรองแล้ว'),fb)}catch(err){fb()}}
+  else if(a==='import'){let d;try{d=JSON.parse($('#io-t').value)}catch(err){toast('ข้อความนี้ไม่ใช่ข้อมูลสำรองที่ถูกต้อง');return}
+    if(!d||typeof d!=='object'||!('topics' in d||'sched' in d||'days' in d||'mocks' in d)){toast('ข้อความนี้ไม่ใช่ข้อมูลสำรองที่ถูกต้อง');return}
+    const u=snapUndo();state=norm(d);ensure();save();$('#io-t').value='';toast('นำเข้าข้อมูลแล้ว',u)}
+  else if(a==='reset'){const sp=b.querySelector('span');
+    if(b.dataset.armed){delete b.dataset.armed;sp.textContent='ล้างข้อมูลทั้งหมด';const u=snapUndo();state=blank();generate();save();toast('ล้างข้อมูลแล้ว',u)}
+    else{b.dataset.armed='1';sp.textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;sp.textContent='ล้างข้อมูลทั้งหมด'}},4000)}}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.w){const w=+d.dataset.w;if(d.open)openW.add(w);else openW.delete(w)}},true);
+$('#mk-form').addEventListener('input',liveMock);
+$('#mk-form').addEventListener('reset',()=>setTimeout(()=>{$('#mk-date').value=key(today0());liveMock()},0));
+$('#mk-form').addEventListener('submit',e=>{e.preventDefault();const v=readMock();if(!v.any){toast('กรอกคะแนนอย่างน้อยหนึ่งวิชา');return}
+  state.mocks.push({id:Date.now().toString(36),date:v.date,m:v.m,t:v.t,e:v.e,l:v.l});state.mocks.sort(byDate);
+  MK.forEach(([k])=>{$('#mk-'+k).value=''});save();toast('บันทึกผลสอบจำลองแล้ว')});
+$('#mk-date').value=key(today0());
+
+renderAll();
+
+(async()=>{
+  try{
+    const c=window.claude;if(!c||typeof c.use!=='function')return;
+    const db=await c.use('db'),u=await c.use('user'),id=u&&typeof u.id==='function'?await u.id():null;
+    if(!db||!id){setSync('บันทึกในเบราว์เซอร์นี้');return}
+    ref=db.doc('data/users/'+id+'/kp2570');
+    setSync('กำลังเชื่อมต่อ…');
+    const to=setTimeout(()=>setSync('ยังเชื่อมต่อไม่ได้ บันทึกในเบราว์เซอร์ไว้ก่อน'),10000);
+    ref.onSnapshot(snap=>{
+      if(!snap.metadata.fromCache)clearTimeout(to);
+      if(snap.metadata.hasPendingWrites)return;
+      if(!snap.exists){if(state.updatedAt>0)push();else setSync('ซิงก์กับบัญชี Claude');return}
+      const r=norm(snap.data());
+      if(r.updatedAt>state.updatedAt){state=r;ensure();cache();renderAll()}
+      else if(r.updatedAt<state.updatedAt){push();return}
+      if(!writing)setSync('ซิงก์กับบัญชี Claude แล้ว');
+    },()=>{clearTimeout(to);ref=null;setSync('บันทึกในเบราว์เซอร์นี้')});
+  }catch(e){ref=null;setSync('บันทึกในเบราว์เซอร์นี้')}
+})();
+}
+</script>
+</body>
+</html>
