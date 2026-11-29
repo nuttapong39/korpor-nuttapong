@@ -9,4 +9,4 @@
 
 เป็นไฟล์ `index.html` ไฟล์เดียว ไม่ต้อง build ข้อมูลเก็บใน localStorage ของเบราว์เซอร์ (ใช้ปุ่ม "คัดลอกข้อมูลสำรอง" / "นำเข้าข้อมูล" เพื่อย้ายข้ามเครื่อง)
 
-Deploy อัตโนมัติด้วย GitHub Pages ทุกครั้งที่ push เข้า `main`
+Deploy ด้วย GitHub Pages (Deploy from branch: main / root) อัปเดตอัตโนมัติทุกครั้งที่ push เข้า `main`
