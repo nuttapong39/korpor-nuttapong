@@ -343,7 +343,7 @@ header,main,footer{position:relative;z-index:1}
 <div id="toast" role="status" aria-live="polite"><span id="toast-m"></span><button id="toast-u" type="button">เลิกทำ</button></div>
 
 <script>
-{
+(function(){'use strict';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(n,c)=>`<svg class="ic${c?' '+c:''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -658,7 +658,7 @@ renderAll();
     },()=>{clearTimeout(to);ref=null;setSync('บันทึกในเบราว์เซอร์นี้')});
   }catch(e){ref=null;setSync('บันทึกในเบราว์เซอร์นี้')}
 })();
-}
+})();
 </script>
 </body>
 </html>
